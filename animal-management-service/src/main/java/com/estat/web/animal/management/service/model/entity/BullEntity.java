@@ -2,17 +2,15 @@ package com.estat.web.animal.management.service.model.entity;
 
 import com.estat.web.animal.management.service.configuration.DatabaseConstants;
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 import java.util.HashSet;
 import java.util.Set;
 
+@EqualsAndHashCode(callSuper = true)
+@Data
 @Entity
 @NoArgsConstructor
-@Setter
-@Getter
 @Table(name = DatabaseConstants.TABLE_BULL)
 public class BullEntity extends BaseEntity {
 

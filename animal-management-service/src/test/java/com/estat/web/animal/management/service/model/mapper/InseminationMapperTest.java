@@ -1,6 +1,6 @@
 package com.estat.web.animal.management.service.model.mapper;
 
-import com.estat.web.animal.management.service.model.dto.InseminationDto;
+import com.estat.web.animal.management.service.model.dto.response.InseminationResponseDto;
 import com.estat.web.animal.management.service.model.entity.BullEntity;
 import com.estat.web.animal.management.service.model.entity.InseminationEntity;
 import org.apache.commons.lang3.tuple.Pair;
@@ -45,7 +45,7 @@ class InseminationMapperTest {
         inseminationEntity.setBull(bullEntity);
         bullEntity.getInseminations().add(inseminationEntity);
 
-        var inseminationDto = new InseminationDto(INSEMINATION_UUID,INSEMINATION_DATE, bullMapper.toDto(bullEntity));
+        var inseminationDto = new InseminationResponseDto(INSEMINATION_UUID,INSEMINATION_DATE, bullMapper.toDto(bullEntity));
         return Stream.of(
                    Arguments.of(
                        Pair.of(inseminationEntity, inseminationDto)
@@ -55,7 +55,7 @@ class InseminationMapperTest {
 
     @ParameterizedTest
     @MethodSource("testToDtoArgs")
-    public void testToDto(Pair<InseminationEntity, InseminationDto> arguments) {
+    public void testToDto(Pair<InseminationEntity, InseminationResponseDto> arguments) {
         //given
         var entity = arguments.getLeft();
         var expected = arguments.getRight();

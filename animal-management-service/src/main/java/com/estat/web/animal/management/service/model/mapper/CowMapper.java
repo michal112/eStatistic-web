@@ -1,6 +1,7 @@
 package com.estat.web.animal.management.service.model.mapper;
 
-import com.estat.web.animal.management.service.model.dto.CowDto;
+import com.estat.web.animal.management.service.model.dto.request.CowRequestDto;
+import com.estat.web.animal.management.service.model.dto.response.CowResponseDto;
 import com.estat.web.animal.management.service.model.entity.CowEntity;
 import org.mapstruct.Mapper;
 
@@ -9,5 +10,7 @@ import org.mapstruct.Mapper;
 )
 public interface CowMapper {
 
-    CowDto toDto(CowEntity cowEntity);
+    CowResponseDto toDto(CowEntity cowEntity);
+
+    CowEntity toEntity(CowRequestDto cowRequestDto);
 }

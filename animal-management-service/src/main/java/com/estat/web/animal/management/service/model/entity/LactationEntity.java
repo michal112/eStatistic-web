@@ -18,9 +18,6 @@ public class LactationEntity extends BaseEntity implements Comparable<LactationE
     @Column(name = DatabaseConstants.COLUMN_DATE)
     private LocalDate date;
 
-    @Column(name = DatabaseConstants.COLUMN_NUMBER)
-    private Integer number;
-
     @ManyToOne(fetch = FetchType.EAGER, targetEntity = CowEntity.class)
     @JoinColumn(name = DatabaseConstants.COLUMN_COW)
     private CowEntity cow;

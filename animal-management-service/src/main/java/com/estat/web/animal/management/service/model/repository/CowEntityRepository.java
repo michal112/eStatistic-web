@@ -5,5 +5,5 @@ import org.springframework.data.repository.ListPagingAndSortingRepository;
 
 import java.util.UUID;
 
-public interface CowEntityRepository extends ListPagingAndSortingRepository<UUID, CowEntity> {
+public interface CowEntityRepository extends ListPagingAndSortingRepository<CowEntity, UUID> {
 }
